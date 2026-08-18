@@ -47,7 +47,7 @@
     <header>
       <div class="eyebrow">Eight Gates</div>
       <h1>Privacy Policy</h1>
-      <div class="updated">Last updated: July 2026</div>
+      <div class="updated">Last updated: August 2026</div>
       <nav>
         <a href="./imprint.html">Imprint</a>
         <a href="./data-deletion.html">Data Deletion</a>
@@ -92,21 +92,33 @@
       <tr><th>Feature</th><th>What is sent</th><th>Recipient / processor</th><th>Purpose</th></tr>
       <tr>
         <td>AI analysis &amp; AI reports</td>
-        <td>The entries of the period you select (e.g. diary, meals, workouts, hydration), or the question you ask</td>
-        <td>Google (Gemini API)</td>
+        <td>The entries of the period you select (e.g. diary, meals, workouts, hydration), or the question you ask — and, if you enabled it, your AI profile (see below)</td>
+        <td>Google (Gemini API), routed through our proxy (Cloudflare)</td>
         <td>To generate the requested analysis or answer</td>
       </tr>
       <tr>
         <td>AI food photo recognition</td>
         <td>The food photo you take</td>
-        <td>Google (Gemini API)</td>
+        <td>Google (Gemini API), routed through our proxy (Cloudflare)</td>
         <td>To recognise foods and estimate nutrition</td>
       </tr>
       <tr>
         <td>AI food search</td>
         <td>The text you type</td>
-        <td>Google (Gemini API)</td>
+        <td>Google (Gemini API), routed through our proxy (Cloudflare)</td>
         <td>To estimate nutrition values</td>
+      </tr>
+      <tr>
+        <td>AI voice note transcription</td>
+        <td>The audio of the voice note you recorded (only when you use transcription)</td>
+        <td>Google (Gemini API), routed through our proxy (Cloudflare)</td>
+        <td>To transcribe the voice note into text on your device</td>
+      </tr>
+      <tr>
+        <td>AI profile (optional)</td>
+        <td>The relevant entries used to build or update your personal AI profile</td>
+        <td>Google (Gemini API), routed through our proxy (Cloudflare)</td>
+        <td>To generate a profile document that is then stored only on your device</td>
       </tr>
       <tr>
         <td>Barcode scan &amp; product search</td>
@@ -122,14 +134,23 @@
       </tr>
     </table>
 
-    <h3>Google (Gemini API)</h3>
+    <h3>Google (Gemini API) and our proxy</h3>
     <p>
-      AI features are powered by Google’s Generative Language (Gemini) API. When you use an AI feature, the
-      relevant data described above is transmitted to Google for processing and returned to your device.
-      Google acts as a processor for this request. Please refer to
-      <a href="https://policies.google.com/privacy" rel="noopener">Google’s Privacy Policy</a> and the
-      <a href="https://ai.google.dev/gemini-api/terms" rel="noopener">Gemini API Terms</a> for details on how
-      Google handles API data.
+      AI features are powered by Google’s Generative Language (Gemini) API. To keep our API key off your device,
+      AI requests are not sent to Google directly: they are routed through a small proxy server we operate on
+      <strong>Cloudflare Workers</strong>, which adds the key and forwards the request to Google. The proxy does
+      <strong>not</strong> store the content of your request; it only sees your IP address for the purpose of rate
+      limiting (abuse prevention) and passes the request through. When you use an AI feature, the relevant data
+      described above is transmitted this way for processing and the result is returned to your device. Google acts
+      as a processor for the request. See
+      <a href="https://policies.google.com/privacy" rel="noopener">Google’s Privacy Policy</a>, the
+      <a href="https://ai.google.dev/gemini-api/terms" rel="noopener">Gemini API Terms</a>, and
+      <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare’s Privacy Policy</a> for details.
+    </p>
+    <p class="muted">
+      The AI profile is optional. If you enable it, the app builds a short profile document about you from your own
+      entries and stores it <strong>on your device</strong>; it is then included as context in AI requests so answers
+      are more personal. You can view, edit or clear it in the app at any time.
     </p>
 
     <h3>Open Food Facts</h3>
@@ -158,7 +179,7 @@
       <li><strong>Microphone</strong> — to record voice notes in the diary.</li>
       <li><strong>Motion &amp; Fitness / Health data (steps)</strong> — to read your step count for activity and calorie estimates. Read on-device only.</li>
       <li><strong>Health data — completed workouts (Apple Health on iOS, Health Connect on Android)</strong> — only if you use the “Import” feature. When you tap “Load workouts”, the App reads finished workouts you choose to import (sport type, start/end time, duration, distance, calories and heart rate) from Apple Health or Health Connect. This data is stored locally on your device as part of your sport history and is never sent to our servers. It is only transmitted if you personally trigger the AI summary for that workout (see section 3). You can revoke this access at any time in Apple Health or Health Connect.</li>
-      <li><strong>Location (GPS)</strong> — to track outdoor workouts (route, distance, pace). Stored locally on your device.</li>
+      <li><strong>Location (GPS)</strong> — to record outdoor workouts (route, distance, pace). Location is only accessed <strong>while an outdoor workout is running</strong>, which you start and stop yourself. If you grant background/“Always” access, the recording can continue when the app is in the background or the screen is locked, shown by a persistent notification; there is no continuous or passive location tracking outside a workout. The route is stored locally on your device and is never sent to our servers, Google or Sentry.</li>
       <li><strong>Notifications</strong> — for local reminders (e.g. habits, tasks, diary). These are on-device notifications; no data is sent to us.</li>
     </ul>
 
@@ -199,9 +220,9 @@
       please contact us.</p>
 
     <h2>10. International transfers</h2>
-    <p>Some processors (e.g. Google) may process data outside the EU/EEA. Where this occurs, appropriate
-      safeguards such as the EU Standard Contractual Clauses apply, as described in the respective provider’s
-      policy. Sentry is used in its EU (Germany) region.</p>
+    <p>Some processors (e.g. Google and Cloudflare) may process data outside the EU/EEA. Where this occurs,
+      appropriate safeguards such as the EU Standard Contractual Clauses apply, as described in the respective
+      provider’s policy. Sentry is used in its EU (Germany) region.</p>
 
     <h2>11. Changes to this policy</h2>
     <p>We may update this Privacy Policy as the App evolves. The “Last updated” date at the top reflects the

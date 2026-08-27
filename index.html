@@ -47,7 +47,7 @@
     <header>
       <div class="eyebrow">Eight Gates</div>
       <h1>Privacy Policy</h1>
-      <div class="updated">Last updated: August 2026</div>
+      <div class="updated">Last updated: 25 August 2026</div>
       <nav>
         <a href="./imprint.html">Imprint</a>
         <a href="./data-deletion.html">Data Deletion</a>
@@ -57,8 +57,8 @@
     <p>
       This Privacy Policy explains how the mobile application <strong>Eight Gates</strong> (“the App”, “we”, “us”)
       handles your information. Eight Gates is a personal tracking app for diary, mood, nutrition, workouts,
-      hydration, habits, tasks and cycle data. We designed it to be <strong>local-first</strong>: your entries are
-      stored on your device, not on our servers.
+      hydration, sleep &amp; recovery, habits, tasks and cycle data. We designed it to be <strong>local-first</strong>:
+      your entries are stored on your device, not on our servers.
     </p>
 
     <h2>1. Who is responsible</h2>
@@ -76,7 +76,8 @@
     <h2>2. Our core principle: your data stays on your device</h2>
     <p>
       All content you create in the App — diary entries, moods, voice notes, meals, workouts, water and
-      caffeine logs, habits, tasks, appointments, cycle data, weight and profile — is stored
+      caffeine logs, habits, tasks, appointments, cycle data, weight and profile, and any sleep and recovery
+      data imported from a fitness tracker — is stored
       <strong>locally on your device</strong> in an on-device database. We do not operate a user account
       system and we do not copy or store this content on our own servers.
     </p>
@@ -92,7 +93,7 @@
       <tr><th>Feature</th><th>What is sent</th><th>Recipient / processor</th><th>Purpose</th></tr>
       <tr>
         <td>AI analysis &amp; AI reports</td>
-        <td>The entries of the period you select (e.g. diary, meals, workouts, hydration), or the question you ask — and, if you enabled it, your AI profile (see below)</td>
+        <td>The entries of the period you select (e.g. diary, meals, workouts, hydration, and — if imported from a fitness tracker — sleep and recovery markers such as resting heart rate, HRV, SpO₂ and VO₂max), or the question you ask — and, if you enabled it, your AI profile (see below)</td>
         <td>Google (Gemini API), routed through our proxy (Cloudflare)</td>
         <td>To generate the requested analysis or answer</td>
       </tr>
@@ -178,7 +179,7 @@
       <li><strong>Photo library</strong> — to select a meal photo.</li>
       <li><strong>Microphone</strong> — to record voice notes in the diary.</li>
       <li><strong>Motion &amp; Fitness / Health data (steps)</strong> — to read your step count for activity and calorie estimates. Read on-device only.</li>
-      <li><strong>Health data — completed workouts (Apple Health on iOS, Health Connect on Android)</strong> — only if you use the “Import” feature. When you tap “Load workouts”, the App reads finished workouts you choose to import (sport type, start/end time, duration, distance, calories and heart rate) from Apple Health or Health Connect. This data is stored locally on your device as part of your sport history and is never sent to our servers. It is only transmitted if you personally trigger the AI summary for that workout (see section 3). You can revoke this access at any time in Apple Health or Health Connect.</li>
+      <li><strong>Health data — workouts, sleep and recovery (Apple Health on iOS, Health Connect on Android)</strong> — only if you enable “Connect a fitness tracker” in the settings, or use the manual “Import” feature. When enabled, the App reads the following <strong>read-only</strong> from Apple Health or Health Connect: finished workouts (sport type, start/end time, duration, distance, calories and heart rate), sleep sessions (duration and sleep phases) and recovery markers (resting heart rate, heart-rate variability / HRV, blood-oxygen saturation / SpO₂, and VO₂max). This data is stored <strong>locally on your device</strong> — shown in your daily overview, your sport history and a morning summary — and is never sent to our servers. It is only transmitted to a third party if you personally trigger an AI feature that includes it (for example an AI analysis or a workout summary — see section 3). The App never writes any data back to Apple Health or Health Connect. You can revoke this access at any time in Apple Health or Health Connect.</li>
       <li><strong>Location (GPS)</strong> — to record outdoor workouts (route, distance, pace). Location is only accessed <strong>while an outdoor workout is running</strong>, which you start and stop yourself. If you grant background/“Always” access, the recording can continue when the app is in the background or the screen is locked, shown by a persistent notification; there is no continuous or passive location tracking outside a workout. The route is stored locally on your device and is never sent to our servers, Google or Sentry.</li>
       <li><strong>Notifications</strong> — for local reminders (e.g. habits, tasks, diary). These are on-device notifications; no data is sent to us.</li>
     </ul>
